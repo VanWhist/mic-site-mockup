@@ -180,7 +180,7 @@
     <div class="summary">
       <dl>
         <dt>会場</dt><dd id="sumPlace">白馬八方尾根スキー場</dd>
-        <dt>コーチ</dt><dd id="sumCoach">新保 龍登</dd>
+        <dt id="sumCoachKey">コーチ</dt><dd id="sumCoach">新保 龍登</dd>
         <dt>時間</dt><dd><span id="sumTime">午前 10:00–12:00／午後 13:00–15:00</span><small id="sumTimeNote">半日は午前か午後のどちらか、1日は両方です。</small></dd>
         <dt>料金</dt><dd><span id="sumFee">半日（2時間）5,500円／1日（4時間）11,000円（税込）</span><small id="sumFeeNote">別にリフト券が必要です。交通・宿・昼食は各自でご用意ください。</small></dd>
         <dt>定員</dt><dd id="sumCap">回ごとに、下の「参加する回」に書いています。</dd>
@@ -236,10 +236,13 @@
         <h2>確認と同意</h2>
         <div class="field" data-f="checks">
           <span class="q">対象の確認<span class="req">必須</span></span>
-          <label class="check"><input type="checkbox" id="c_level"><span>参加する人は、中級斜面以上を滑れます。</span></label>
+          <!-- 強化練習会の回だけを選んでいるときは出さない（2026-12-07 城さん決定） -->
+          <label class="check" id="c_level_row"><input type="checkbox" id="c_level"><span>参加する人は、中級斜面以上を滑れます。</span></label>
           <label class="check"><input type="checkbox" id="c_lift"><span>リフト券は、各自で用意します。</span></label>
           <!-- 体験会の回を選んだときだけ出す（2026-11-26 城さん決定：小中高生・公認登録者は不可・ヘルメット必須） -->
           <label class="check" id="c_trial_row" hidden><input type="checkbox" id="c_trial"><span>体験会に参加する人は小学生〜高校生で、公認登録（SAJの競技者登録）をしていません。当日はヘルメットをかぶります。</span></label>
+          <!-- MIC強化練習会の回を選んだときだけ出す（2026-12-06 城さん決定：大会を目指す小学生〜大人・クラブ所属は担当コーチの了承・ヘルメット必須） -->
+          <label class="check" id="c_kyoka_row" hidden><input type="checkbox" id="c_kyoka"><span>強化練習会に参加する人は、大会を目指して練習しています。ほかのクラブに所属している人は、所属クラブのコーチの了承を得ています。当日はヘルメットをかぶります。</span></label>
           <div class="err" id="checksErr">2つとも確認してください。</div>
         </div>
         <div class="field" data-f="consents">
@@ -412,7 +415,7 @@
   }
   var openLessons = C.lessons.filter(function(l){ return !isClosed(l); });
 
-  // 回のまとまり。ふだんはコーチごと、コーチのいない回（体験会など）は group ごと
+  // 回のまとまり。ふだんはコーチごと、体験会・強化練習会は group ごと
   function groupOf(l){ return l.group || l.coach; }
   function groupInfo(g){ return (C.groups && C.groups[g]) || null; }
   var lessonById = {};
@@ -586,6 +589,21 @@
       return Object.keys(s).some(function(id){ return lessonById[id] && lessonById[id].trial; });
     });
   }
+  // 強化練習会の回を選んでいる人がいるか
+  function anyKyoka(){
+    return Array.prototype.some.call(people.querySelectorAll('.person'), function(p){
+      var s = slotsOf(p);
+      return Object.keys(s).some(function(id){ return lessonById[id] && lessonById[id].kyoka; });
+    });
+  }
+  // 「中級斜面以上」の確認が要るか。強化練習会の回だけを選んでいるときは要らない。
+  // まだ何も選んでいないときは、強化練習会のページから来た人にだけ出さない
+  function needsLevel(){
+    var ids = [];
+    people.querySelectorAll('.person').forEach(function(p){ ids = ids.concat(Object.keys(slotsOf(p))); });
+    if (!ids.length) return focusCoach !== 'kyoka';
+    return ids.some(function(id){ return !(lessonById[id] && lessonById[id].kyoka); });
+  }
   // 同じ日の回で、時間の重なる枠を選んでいないか（例：同じ日に 渡辺コーチの1日と 田中コーチの午前）
   function hasOverlap(slots){
     var used = {};
@@ -609,7 +627,14 @@
     $('c_trial_row').hidden = !t;
     $('trialFeeNote').hidden = !t;
     if (!t) $('c_trial').checked = false;
-    $('checksErr').textContent = t ? '3つとも確認してください。' : '2つとも確認してください。';
+    // 強化練習会の回を選んだときだけ、強化練習会の条件の確認を出す
+    var k = anyKyoka();
+    $('c_kyoka_row').hidden = !k;
+    if (!k) $('c_kyoka').checked = false;
+    var lv = needsLevel();
+    $('c_level_row').hidden = !lv;
+    if (!lv) $('c_level').checked = false;
+    $('checksErr').textContent = ['', '2つとも', '3つとも', '4つとも'][(lv ? 1 : 0) + (t ? 1 : 0) + (k ? 1 : 0)] + '確認してください。';
   }
 
   // ---- 入力チェック ----
@@ -638,7 +663,7 @@
       chk(p.querySelector('[data-f=p_mogul]'), groupValue(p, 'mogul') !== '');
     });
 
-    chk(document.querySelector('[data-f=checks]'), $('c_level').checked && $('c_lift').checked && (!anyTrial() || $('c_trial').checked));
+    chk(document.querySelector('[data-f=checks]'), (!needsLevel() || $('c_level').checked) && $('c_lift').checked && (!anyTrial() || $('c_trial').checked) && (!anyKyoka() || $('c_kyoka').checked));
     chk(document.querySelector('[data-f=consents]'), $('g_rules').checked && $('g_privacy').checked && $('g_guardian').checked);
     return {ok: ok, first: first};
   }
@@ -702,7 +727,7 @@
           video: v ? {name: v.name, size: v.size, type: v.type || ''} : null
         };
       }),
-      checks: {level: $('c_level').checked, lift: $('c_lift').checked, trial: anyTrial() && $('c_trial').checked},
+      checks: {level: needsLevel() && $('c_level').checked, lift: $('c_lift').checked, trial: anyTrial() && $('c_trial').checked, kyoka: anyKyoka() && $('c_kyoka').checked},
       consents: {rules: $('g_rules').checked, privacy: $('g_privacy').checked, guardian: $('g_guardian').checked},
       from_lesson: fromLesson,
       // utm がひとつも無いときは空にする（"//" を入れない）
@@ -870,16 +895,21 @@
       a.textContent = gi ? gi.back.label : DEF_HEAD.label;
     });
   }
+  // 概要の「コーチ」の行。書くことが無いときは行ごと隠す
+  function setSumCoach(text){
+    $('sumCoach').textContent = text;
+    $('sumCoach').hidden = $('sumCoachKey').hidden = !text;
+  }
   function renderSummary(){
     var base = openLessons.length ? openLessons : C.lessons;
     var src = showAllCoaches ? base : base.filter(function(l){ return groupOf(l) === focusCoach; });
     // 体験会だけを出しているとき：概要は group の書き方をそのまま使う
     var gi = (!showAllCoaches && focusInfo) ? focusInfo : null;
     if (gi) {
-      $('sumCoach').textContent = gi.coach;
+      setSumCoach(gi.coach || '');
       $('sumTime').textContent = gi.time;
-      $('sumTimeNote').textContent = '';
-      $('sumTimeNote').hidden = true;
+      $('sumTimeNote').textContent = gi.timeNote || '';
+      $('sumTimeNote').hidden = !gi.timeNote;
       $('sumFee').textContent = gi.fee;
       $('sumFeeNote').textContent = gi.feeNote;
     }
@@ -892,15 +922,15 @@
       if (l.slots.indexOf('am') >= 0 || l.slots.indexOf('pm') >= 0) half = true;
     });
     if (!gi) {
-      var extra = [];
-      others.forEach(function(l){ var h = groupInfo(groupOf(l)).heading; if (extra.indexOf(h) < 0) extra.push(h); });
-      $('sumCoach').textContent = coaches.concat(extra.map(function(h){ return h.replace(/（.*）$/, '') + '（コーチなし）'; })).join('／');
+      // 料金・時間のただし書きは、その回だけの料金（fees）・時間（slotTimes）がある回＝体験会があるときだけ出す。
+      // 強化練習会は時間も料金も一般レッスンと同じなので、ただし書きは要らない
+      setSumCoach(coaches.join('／'));
       $('sumTime').textContent = SUM_TIME;
       $('sumTimeNote').hidden = false;
       $('sumFee').textContent = (half ? '半日（2時間）' + yen(feeOf('am')) + '／' : '') + '1日（4時間）' + yen(feeOf('day')) + '（税込）'
-        + (extra.length ? '。体験会は別の料金です（下の回に書いています）' : '');
+        + (others.some(function(l){ return l.fees; }) ? '。体験会は別の料金です（下の回に書いています）' : '');
       $('sumTimeNote').textContent = (half ? SUM_TIME_NOTE : '午前と午後の両方を通して受けます。')
-        + (extra.length ? '体験会の時間は、お申し込みのあとにご案内します。' : '');
+        + (others.some(function(l){ return l.slotTimes; }) ? '体験会の時間は、お申し込みのあとにご案内します。' : '');
       $('sumFeeNote').textContent = (half && gen.some(function(l){ return l.slots.indexOf('am') < 0; }))
         ? '半日は、半日を受け付けている回だけです。別にリフト券が必要です。交通・宿・昼食は各自でご用意ください。'
         : SUM_FEE_NOTE;
