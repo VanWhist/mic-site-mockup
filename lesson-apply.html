@@ -406,8 +406,10 @@
     for (var i = 0; i < C.slotDefs.length; i++) if (C.slotDefs[i].value === v) return C.slotDefs[i];
     return null;
   }
+  // 締切の前に受付を終えた回
+  function isEnded(lesson){ return (C.closedIds || []).indexOf(lesson.id) >= 0; }
   function isClosed(lesson){
-    if (lesson.closed) return true;   // 締切の前に受付を終えた回
+    if (isEnded(lesson)) return true;
     var end = new Date(lesson.deadline + 'T23:59:59+09:00').getTime();
     return Date.now() > end;
   }
@@ -480,8 +482,8 @@
       d.className = 'day' + (l.id === fromLesson && !closed ? ' from-card' : '');
       d.setAttribute('data-lesson', l.id);
       var html = '<div class="day-label"><span class="date">' + l.label + '</span>' +
-        (closed ? '<span class="closed">' + (l.closed ? '受付終了' : '締め切りました') + '</span>' : '') +
-        (l.closed ? '' : '<span class="cap">' + (l.slots.indexOf('am') < 0 ? '1日のみ・' : '') + '定員 ' + l.capacityLabel + '・締切 ' + l.deadlineLabel + '</span>') + '</div><div class="choices">';
+        (closed ? '<span class="closed">' + (isEnded(l) ? '受付終了' : '締め切りました') + '</span>' : '') +
+        (isEnded(l) ? '' : '<span class="cap">' + (l.slots.indexOf('am') < 0 ? '1日のみ・' : '') + '定員 ' + l.capacityLabel + '・締切 ' + l.deadlineLabel + '</span>') + '</div><div class="choices">';
       html += '<label class="choice none"><input type="radio" name="' + key + '_' + l.id + '" value=""' + (closed ? ' disabled' : '') + ' checked><span>参加しない</span></label>';
       l.slots.forEach(function(v){
         var s = slotDef(v);

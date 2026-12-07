@@ -21,13 +21,14 @@ window.MIC_LESSON_APPLY = {
   series: 'snow-2026-27',
   title: '雪上レッスンのお申し込み',
   place: '白馬八方尾根スキー場',
+  // 締切の前に受付を終えた回の id（フォームには「受付終了」と出る）。Code.gs の CLOSED_IDS と同じにする
+  closedIds: ['20270109-watanabe', '20270110-watanabe', '20270117-tanaka'],
 
   // date      開催日。同じ日の回どうしで、1人が時間の重なる枠を両方選べないようにするのに使う
   // label     フォームに出す日付
   // coach     その回のコーチ
   // slots     選べる枠（下の slotDefs の value）。半日ありは ['am','pm','day']、1日のみは ['day']
   // capacity  定員。capacityLabel はフォームに出す書き方（自動では締めない。2026-11 の決定）
-  // closed    true にすると、締切の前でも受付を終える（フォームには「受付終了」と出る）。Code.gs も同じにする
   // capacityNote  定員の補足（任意）。コーチで絞った概要の「定員」に、かっこ書きで出す
   // ── コーチのいない回（2026-12 冬休みの体験会〜）だけで使う項目 ──
   // group     回のまとまり。フォームの見出しと、カードから来たときの絞り込みに使う（無いときは coach）
@@ -57,15 +58,15 @@ window.MIC_LESSON_APPLY = {
       capacityLabel: '6名', capacityNote: '2名以上で開催', deadline: '2027-01-04', deadlineLabel: '1月4日（月）' },
     { id: '20270108-watanabe', date: '2027-01-08', label: '1/8（金）', coach: '渡辺 大晴', slots: ['day'],
       capacityLabel: '6名', capacityNote: '2名以上で開催', deadline: '2027-01-04', deadlineLabel: '1月4日（月）' },
-    { id: '20270109-watanabe', closed: true, date: '2027-01-09', label: '1/9（土）', coach: '渡辺 大晴', slots: ['day'],
+    { id: '20270109-watanabe', date: '2027-01-09', label: '1/9（土）', coach: '渡辺 大晴', slots: ['day'],
       capacityLabel: '6名', capacityNote: '2名以上で開催', deadline: '2027-01-04', deadlineLabel: '1月4日（月）' },
-    { id: '20270110-watanabe', closed: true, date: '2027-01-10', label: '1/10（日）', coach: '渡辺 大晴', slots: ['day'],
+    { id: '20270110-watanabe', date: '2027-01-10', label: '1/10（日）', coach: '渡辺 大晴', slots: ['day'],
       capacityLabel: '6名', capacityNote: '2名以上で開催', deadline: '2027-01-04', deadlineLabel: '1月4日（月）' },
     { id: '20270111-watanabe', date: '2027-01-11', label: '1/11（月・祝）', coach: '渡辺 大晴', slots: ['day'],
       capacityLabel: '6名', capacityNote: '2名以上で開催', deadline: '2027-01-04', deadlineLabel: '1月4日（月）' },
     { id: '20270116-tanaka', date: '2027-01-16', label: '1/16（土）', coach: '田中 花', slots: ['am', 'pm', 'day'],
       capacityLabel: '午前・午後それぞれ5名程度', deadline: '2027-01-13', deadlineLabel: '1月13日（水）' },
-    { id: '20270117-tanaka', closed: true, date: '2027-01-17', label: '1/17（日）', coach: '田中 花', slots: ['am', 'pm', 'day'],
+    { id: '20270117-tanaka', date: '2027-01-17', label: '1/17（日）', coach: '田中 花', slots: ['am', 'pm', 'day'],
       capacityLabel: '午前・午後それぞれ5名程度', deadline: '2027-01-14', deadlineLabel: '1月14日（木）' },
 
   ],
