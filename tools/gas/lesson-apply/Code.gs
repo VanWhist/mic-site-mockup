@@ -42,6 +42,7 @@ HEADERS.forEach(function (h, i) { COL[h] = i + 1; });
 //   1月からは、同じ日に2人のコーチの回があっても分かるよう、コーチ名を入れる。
 // cap は知らせるメールに出す定員の目安（自動では締めない）。半日ありの回は午前・午後それぞれの人数、
 //   1日のみの回はその回の人数。
+// closed: true の回は、締切の前でも受け付けない。
 // fees / slotText があれば、その回だけ料金と「参加する回」に書く枠の名前を変える（体験会）。
 //   slotText には、回ごとの申込数を数えるために「午前」「午後」「1日」の文字を必ず入れる
 var TRIAL_FEES = { am: 3300, pm: 3300, day: 5500 };
@@ -51,11 +52,11 @@ var LESSONS = {
   '20261227': { date: '2026-12-27', label: '12/27（日）', slots: ['am', 'pm', 'day'], cap: 5, deadline: '2026-12-24' },
   '20270107-watanabe': { date: '2027-01-07', label: '1/7（木）渡辺コーチ', slots: ['day'], cap: 6, deadline: '2027-01-04' },
   '20270108-watanabe': { date: '2027-01-08', label: '1/8（金）渡辺コーチ', slots: ['day'], cap: 6, deadline: '2027-01-04' },
-  '20270109-watanabe': { date: '2027-01-09', label: '1/9（土）渡辺コーチ', slots: ['day'], cap: 6, deadline: '2027-01-04' },
-  '20270110-watanabe': { date: '2027-01-10', label: '1/10（日）渡辺コーチ', slots: ['day'], cap: 6, deadline: '2027-01-04' },
+  '20270109-watanabe': { date: '2027-01-09', label: '1/9（土）渡辺コーチ', slots: ['day'], cap: 6, deadline: '2027-01-04', closed: true },
+  '20270110-watanabe': { date: '2027-01-10', label: '1/10（日）渡辺コーチ', slots: ['day'], cap: 6, deadline: '2027-01-04', closed: true },
   '20270111-watanabe': { date: '2027-01-11', label: '1/11（月・祝）渡辺コーチ', slots: ['day'], cap: 6, deadline: '2027-01-04' },
   '20270116-tanaka': { date: '2027-01-16', label: '1/16（土）田中コーチ', slots: ['am', 'pm', 'day'], cap: 5, deadline: '2027-01-13' },
-  '20270117-tanaka': { date: '2027-01-17', label: '1/17（日）田中コーチ', slots: ['am', 'pm', 'day'], cap: 5, deadline: '2027-01-14' },
+  '20270117-tanaka': { date: '2027-01-17', label: '1/17（日）田中コーチ', slots: ['am', 'pm', 'day'], cap: 5, deadline: '2027-01-14', closed: true },
   // 冬休み モーグル体験会（2026-11-26 城さん決定）。コーチなし・時間は申込後に知らせる・料金は fees と BUNDLES。
   // trial の回を選ぶ申込は、checks.trial（小中高生・公認登録なし・ヘルメット）がないと受け付けない
   '20261228-trial': { date: '2026-12-28', label: '12/28（月）体験会', slots: ['am', 'pm', 'day'], cap: 5, deadline: '2026-12-25', group: 'trial', trial: true, fees: TRIAL_FEES, slotText: TRIAL_SLOT_TEXT },
@@ -104,7 +105,7 @@ function cell_(v) { v = String(v == null ? '' : v); return /^[=+\-@]/.test(v) ? 
 
 function isClosed_(id) {
   var l = LESSONS[id];
-  if (!l) return true;
+  if (!l || l.closed) return true;
   return Date.now() > new Date(l.deadline + 'T23:59:59+09:00').getTime();
 }
 

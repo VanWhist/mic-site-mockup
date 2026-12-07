@@ -1960,7 +1960,7 @@
       <h2 class="ev-title"><span class="ev-kind">モーグル</span>MIC一般レッスン</h2>
       <p class="ev-sub">担当コーチは渡辺大晴。<br>モーグルは初めてでも大丈夫です。</p>
       <div class="ev-meta">
-        <span class="ev-chip">1/7（木）〜11（月・祝）</span>
+        <span class="ev-chip">1/7（木）・8（金）・11（月・祝）</span>
         <span class="ev-chip">雪上 白馬八方尾根／長野県白馬村</span>
         <span class="ev-chip">小学生以上・中級斜面以上</span>
         <span class="ev-chip">1日のみ ¥11,000（税込）</span>
@@ -1977,7 +1977,7 @@
   <!-- 2027-01 雪上レッスン（田中花コーチ・1/16・17）。2026-11-21 城さん決定。条件は12月の新保コーチの回と同じ。
        写真はコーチ紹介の2枚目（紹介リールができたら video に差し替える）。ボタンは田中コーチのカード（#lesson-group-tanaka）へ。
        対象は12月の回と同じ書き方（2026-11-22 花さん確認済み）。 -->
-  <div class="ev-inner ev-inner--portrait" data-until="2027-01-14" data-label="1月｜田中コーチ">
+  <div class="ev-inner ev-inner--portrait" data-until="2027-01-13" data-label="1月｜田中コーチ">
     <div class="ev-media is-portrait">
       <img src="assets/coaches/tanaka-hana-2.jpg" alt="コブを滑る田中花コーチ" loading="lazy" decoding="async" style="object-position:55% 50%">
       <span class="ev-flag">1月開催</span>
@@ -1987,7 +1987,7 @@
       <h2 class="ev-title"><span class="ev-kind">モーグル</span>MIC一般レッスン</h2>
       <p class="ev-sub">担当コーチは田中花。<br>モーグルは初めてでも大丈夫です。</p>
       <div class="ev-meta">
-        <span class="ev-chip">1/16（土）・17（日）</span>
+        <span class="ev-chip">1/16（土）</span>
         <span class="ev-chip">雪上 白馬八方尾根／長野県白馬村</span>
         <span class="ev-chip">小学生以上・中級斜面以上</span>
         <span class="ev-chip">半日 ¥5,500（税込）</span>
@@ -1996,7 +1996,7 @@
         <a class="ev-cta" href="program-general.html#lesson-group-tanaka">詳細・お申し込み
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
         </a>
-        <span class="ev-deadline">申込締切 <b>1/16の回は1/13（水）、1/17の回は1/14（木）</b></span>
+        <span class="ev-deadline">申込締切 <b>1/13（水）</b></span>
       </div>
       <p class="ev-note">リフト券は別途必要です。</p>
     </div>
@@ -3831,27 +3831,38 @@
     { match: 'MIC一般レッスン', date: '2026-12-27', url: 'program-general.html#lesson-20261227' },
     { match: 'MIC一般レッスン', date: '2027-01-07', url: 'program-general.html#lesson-20270107-watanabe' },
     { match: 'MIC一般レッスン', date: '2027-01-08', url: 'program-general.html#lesson-20270108-watanabe' },
-    { match: 'MIC一般レッスン', date: '2027-01-09', url: 'program-general.html#lesson-20270109-watanabe' },
-    { match: 'MIC一般レッスン', date: '2027-01-10', url: 'program-general.html#lesson-20270110-watanabe' },
+    { match: 'MIC一般レッスン', date: '2027-01-09', url: 'program-general.html#lesson-20270109-watanabe', closed: true },
+    { match: 'MIC一般レッスン', date: '2027-01-10', url: 'program-general.html#lesson-20270110-watanabe', closed: true },
     { match: 'MIC一般レッスン', date: '2027-01-11', url: 'program-general.html#lesson-20270111-watanabe' },
     { match: 'MIC一般レッスン', date: '2027-01-16', url: 'program-general.html#lesson-20270116-tanaka' },
-    { match: 'MIC一般レッスン', date: '2027-01-17', url: 'program-general.html#lesson-20270117-tanaka' },
+    { match: 'MIC一般レッスン', date: '2027-01-17', url: 'program-general.html#lesson-20270117-tanaka', closed: true },
     // 冬休み モーグル体験会（2026-11-26 決定）。予定のタイトルに「体験会」を入れる。時間が決まったらカレンダーに登録する
     { match: '体験会', date: '2026-12-28', url: 'program-athlete.html#trial' },
     { match: '体験会', date: '2026-12-29', url: 'program-athlete.html#trial' },
     { match: '体験会', date: '2026-12-30', url: 'program-athlete.html#trial' }
     // ★ 同じ日に2人のコーチの回を開くときは、日付だけでは行き先を分けられない。match にコーチ名など、予定のタイトルで見分けられる文を入れる
   ];
-  function applyPageFor(ev){
+  // closed: true の行は受付を終えた回。リンクを出さず、定員の欄を「受付終了」にして、締切を消す（closeLessons）
+  function applyRowFor(ev){
     var title = (ev && ev.title) || '';
     var date = (ev && ev.date) || '';
     var month = date.slice(0, 7);
     for (var i = 0; i < APPLY_PAGES.length; i++){
       var p = APPLY_PAGES[i];
       var hit = p.date ? (date === p.date) : (month === p.month);
-      if (hit && title.indexOf(p.match) >= 0) return p.url;
+      if (hit && title.indexOf(p.match) >= 0) return p;
     }
     return null;
+  }
+  function applyPageFor(ev){
+    var p = applyRowFor(ev);
+    return p && !p.closed ? p.url : null;
+  }
+  function closeLessons(data){
+    (data.events || []).forEach(function(ev){
+      var p = applyRowFor(ev);
+      if (p && p.closed){ ev.capacityLabel = '受付終了'; ev.deadlineLabel = ''; }
+    });
   }
 
   // ---- 申込締切の引き継ぎ ----
@@ -3999,6 +4010,7 @@
   }
 
   function applyCalendarData(data){
+    closeLessons(data);
     EVENTS = {}; DATES = [];   // 再読み込み時に前回分と重ならないよう毎回リセットする
     var today = todayStr();
     (data.events || []).forEach(function(ev){

@@ -494,27 +494,38 @@
     { match: 'MIC一般レッスン', date: '2026-12-27', url: 'program-general.html#lesson-20261227' },
     { match: 'MIC一般レッスン', date: '2027-01-07', url: 'program-general.html#lesson-20270107-watanabe' },
     { match: 'MIC一般レッスン', date: '2027-01-08', url: 'program-general.html#lesson-20270108-watanabe' },
-    { match: 'MIC一般レッスン', date: '2027-01-09', url: 'program-general.html#lesson-20270109-watanabe' },
-    { match: 'MIC一般レッスン', date: '2027-01-10', url: 'program-general.html#lesson-20270110-watanabe' },
+    { match: 'MIC一般レッスン', date: '2027-01-09', url: 'program-general.html#lesson-20270109-watanabe', closed: true },
+    { match: 'MIC一般レッスン', date: '2027-01-10', url: 'program-general.html#lesson-20270110-watanabe', closed: true },
     { match: 'MIC一般レッスン', date: '2027-01-11', url: 'program-general.html#lesson-20270111-watanabe' },
     { match: 'MIC一般レッスン', date: '2027-01-16', url: 'program-general.html#lesson-20270116-tanaka' },
-    { match: 'MIC一般レッスン', date: '2027-01-17', url: 'program-general.html#lesson-20270117-tanaka' },
+    { match: 'MIC一般レッスン', date: '2027-01-17', url: 'program-general.html#lesson-20270117-tanaka', closed: true },
     // 冬休み モーグル体験会（2026-11-26 決定）。予定のタイトルに「体験会」を入れる。時間が決まったらカレンダーに登録する
     { match: '体験会', date: '2026-12-28', url: 'program-athlete.html#trial' },
     { match: '体験会', date: '2026-12-29', url: 'program-athlete.html#trial' },
     { match: '体験会', date: '2026-12-30', url: 'program-athlete.html#trial' }
     // ★ 同じ日に2人のコーチの回を開くときは、日付だけでは行き先を分けられない。match にコーチ名など、予定のタイトルで見分けられる文を入れる
   ];
-  function applyPageFor(ev){
+  // closed: true の行は受付を終えた回。リンクを出さず、定員の欄を「受付終了」にして、締切を消す（closeLessons）
+  function applyRowFor(ev){
     var title = (ev && ev.title) || '';
     var date = (ev && ev.date) || '';
     var month = date.slice(0, 7);
     for (var i = 0; i < APPLY_PAGES.length; i++){
       var p = APPLY_PAGES[i];
       var hit = p.date ? (date === p.date) : (month === p.month);
-      if (hit && title.indexOf(p.match) >= 0) return p.url;
+      if (hit && title.indexOf(p.match) >= 0) return p;
     }
     return null;
+  }
+  function applyPageFor(ev){
+    var p = applyRowFor(ev);
+    return p && !p.closed ? p.url : null;
+  }
+  function closeLessons(data){
+    (data.events || []).forEach(function(ev){
+      var p = applyRowFor(ev);
+      if (p && p.closed){ ev.capacityLabel = '受付終了'; ev.deadlineLabel = ''; }
+    });
   }
 
   // ---- 申込締切の引き継ぎ ----
@@ -749,6 +760,7 @@
   }
 
   function applyCalendarData(data){
+    closeLessons(data);
     EVENTS = {}; ALL_DATES = []; VENUES = [];   // 再読み込み時に前回分と重ならないよう毎回リセットする
     (data.events || []).forEach(function(ev){
       if (!EVENTS[ev.date]) EVENTS[ev.date] = [];
