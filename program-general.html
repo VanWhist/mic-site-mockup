@@ -174,6 +174,8 @@
   .lg-day-btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;padding:11px 16px;border-radius:999px;
     background:var(--accent);color:#fff;font-size:14px;font-weight:800;text-decoration:none;white-space:nowrap;}
   .lg-day-info span{white-space:nowrap;}
+  /* 受付を終えた回（ボタンの代わりに出す） */
+  .lg-day-closed{flex:0 0 auto;padding:11px 4px;font-size:14px;font-weight:800;color:var(--muted);white-space:nowrap;}
   .lg-body .cta-btn.ghost{margin-top:16px;}
   @media (max-width:359px){
     .lg-day{gap:8px;padding:10px 8px;}
@@ -633,13 +635,13 @@
       </div>
     </details>
     <details class="lesson-group" id="lesson-group-watanabe">
-      <summary class="lg-summary" aria-label="渡辺 大晴コーチの回　1/7（木）〜11（月・祝）　「モーグルの理屈を知って上達しましょう！」　日付を選んで申し込む">
+      <summary class="lg-summary" aria-label="渡辺 大晴コーチの回　1/7（木）〜9（土）・11（月・祝）　「モーグルの理屈を知って上達しましょう！」　日付を選んで申し込む">
         <div class="lessons-photo">
           <img src="assets/lessons/snow-202701-watanabe.webp" width="960" height="600" alt="雪の林を背に、空中で体を回すスキーヤー" loading="lazy" decoding="async">
-          <div class="lessons-photo-cap"><b>モーグルの理屈を知って、上達する。</b><small>1月の雪上レッスン｜1/7〜1/11 毎日開催｜白馬八方尾根スキー場</small></div>
+          <div class="lessons-photo-cap"><b>モーグルの理屈を知って、上達する。</b><small>1月の雪上レッスン｜白馬八方尾根スキー場</small></div>
         </div>
         <div class="lg-info">
-          <div class="lg-coach"><img src="assets/lessons/coach-watanabe-avatar.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><div><div class="lg-coach-name">コーチ：渡辺 大晴</div><div class="lg-dates">1/7（木）〜11（月・祝）</div></div></div>
+          <div class="lg-coach"><img src="assets/lessons/coach-watanabe-avatar.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><div><div class="lg-coach-name">コーチ：渡辺 大晴</div><div class="lg-dates">1/7（木）〜9（土）・11（月・祝）</div></div></div>
           <p class="lg-quote">「モーグルの理屈を知って上達しましょう！」</p>
           <ul class="lg-meta">
             <li>時間：<b>午前 10:00–12:00／午後 13:00–15:00</b></li>
@@ -676,7 +678,7 @@
           <li class="lg-day" id="lesson-20270107-watanabe"><div class="lg-day-date"><b>1/7</b><span>木曜日</span></div><div class="lg-day-info">1日のみ<br><span>締切 1月4日（月）</span></div><a class="lg-day-btn" href="lesson-apply.html?lesson=20270107-watanabe" data-cta-pos="lesson-20270107-watanabe">申し込む</a></li>
           <li class="lg-day" id="lesson-20270108-watanabe"><div class="lg-day-date"><b>1/8</b><span>金曜日</span></div><div class="lg-day-info">1日のみ<br><span>締切 1月4日（月）</span></div><a class="lg-day-btn" href="lesson-apply.html?lesson=20270108-watanabe" data-cta-pos="lesson-20270108-watanabe">申し込む</a></li>
           <li class="lg-day" id="lesson-20270109-watanabe"><div class="lg-day-date"><b>1/9</b><span>土曜日</span></div><div class="lg-day-info">1日のみ<br><span>締切 1月4日（月）</span></div><a class="lg-day-btn" href="lesson-apply.html?lesson=20270109-watanabe" data-cta-pos="lesson-20270109-watanabe">申し込む</a></li>
-          <li class="lg-day" id="lesson-20270110-watanabe"><div class="lg-day-date"><b>1/10</b><span>日曜日</span></div><div class="lg-day-info">1日のみ<br><span>締切 1月4日（月）</span></div><a class="lg-day-btn" href="lesson-apply.html?lesson=20270110-watanabe" data-cta-pos="lesson-20270110-watanabe">申し込む</a></li>
+          <li class="lg-day" id="lesson-20270110-watanabe"><div class="lg-day-date"><b>1/10</b><span>日曜日</span></div><div class="lg-day-info">1日のみ</div><span class="lg-day-closed">受付終了</span></li>
           <li class="lg-day" id="lesson-20270111-watanabe"><div class="lg-day-date"><b>1/11</b><span>月曜・祝日</span></div><div class="lg-day-info">1日のみ<br><span>締切 1月4日（月）</span></div><a class="lg-day-btn" href="lesson-apply.html?lesson=20270111-watanabe" data-cta-pos="lesson-20270111-watanabe">申し込む</a></li>
         </ul>
         <dl class="lc-rows">
@@ -692,13 +694,13 @@
          対象とコーチのひと言は 2026-11-22 花さん確認済み。ひと言はトップページのコーチ紹介（tanaka-hana）の本人の文から。
          紹介文もトップページのコーチ紹介（本人のフォーム回答）を短くしたもの。写真はコーチ紹介の2枚目を 16:10 に切ったもの。 -->
     <details class="lesson-group" id="lesson-group-tanaka">
-      <summary class="lg-summary" aria-label="田中 花コーチの回　1/16（土）・17（日）　「スキーを楽しむ気持ちを大切に、たくさん滑って、たくさん挑戦しましょう。」　日付を選んで申し込む">
+      <summary class="lg-summary" aria-label="田中 花コーチの回　1/16（土）　「スキーを楽しむ気持ちを大切に、たくさん滑って、たくさん挑戦しましょう。」　日付を選んで申し込む">
         <div class="lessons-photo">
           <img src="assets/lessons/snow-202701-tanaka.webp" width="880" height="550" alt="コブを滑る田中花コーチ" loading="lazy" decoding="async">
           <div class="lessons-photo-cap"><b>たくさん滑って、たくさん挑戦する。</b><small>1月の雪上レッスン｜白馬八方尾根スキー場</small></div>
         </div>
         <div class="lg-info">
-          <div class="lg-coach"><img src="assets/coaches/tanaka-hana.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 18%"><div><div class="lg-coach-name">コーチ：田中 花</div><div class="lg-dates">1/16（土）・17（日）</div></div></div>
+          <div class="lg-coach"><img src="assets/coaches/tanaka-hana.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 18%"><div><div class="lg-coach-name">コーチ：田中 花</div><div class="lg-dates">1/16（土）</div></div></div>
           <p class="lg-quote">「スキーを楽しむ気持ちを大切に、たくさん滑って、たくさん挑戦しましょう。」</p>
           <ul class="lg-meta">
             <li>時間：<b>午前 10:00–12:00／午後 13:00–15:00</b></li>
@@ -732,7 +734,7 @@
         <div class="lg-days-h">日付を選んで申し込む</div>
         <ul class="lg-days">
           <li class="lg-day" id="lesson-20270116-tanaka"><div class="lg-day-date"><b>1/16</b><span>土曜日</span></div><div class="lg-day-info">午前・午後・1日<br><span>締切 1月13日（水）</span></div><a class="lg-day-btn" href="lesson-apply.html?lesson=20270116-tanaka" data-cta-pos="lesson-20270116-tanaka">申し込む</a></li>
-          <li class="lg-day" id="lesson-20270117-tanaka"><div class="lg-day-date"><b>1/17</b><span>日曜日</span></div><div class="lg-day-info">午前・午後・1日<br><span>締切 1月14日（木）</span></div><a class="lg-day-btn" href="lesson-apply.html?lesson=20270117-tanaka" data-cta-pos="lesson-20270117-tanaka">申し込む</a></li>
+          <li class="lg-day" id="lesson-20270117-tanaka"><div class="lg-day-date"><b>1/17</b><span>日曜日</span></div><div class="lg-day-info">午前・午後・1日</div><span class="lg-day-closed">受付終了</span></li>
         </ul>
         <dl class="lc-rows">
           <div class="lc-row"><dt>集合</dt><dd>白馬八方尾根スキー場<small>集合場所と時刻は、お申し込みのあとにご連絡します。</small></dd></div>

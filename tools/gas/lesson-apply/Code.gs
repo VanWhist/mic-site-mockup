@@ -102,9 +102,12 @@ function text_(v, max) { return String(v == null ? '' : v).replace(/[\u0000-\u00
 // スプレッドシートが数式として読まないように（= + - @ で始まる値の先頭に ' を付ける）
 function cell_(v) { v = String(v == null ? '' : v); return /^[=+\-@]/.test(v) ? "'" + v : v; }
 
+// 締切の前に受付を終えた回の id。data/lesson-apply.js の closedIds と同じにする
+var CLOSED_IDS = ['20270110-watanabe', '20270117-tanaka'];
+
 function isClosed_(id) {
   var l = LESSONS[id];
-  if (!l) return true;
+  if (!l || CLOSED_IDS.indexOf(id) >= 0) return true;
   return Date.now() > new Date(l.deadline + 'T23:59:59+09:00').getTime();
 }
 

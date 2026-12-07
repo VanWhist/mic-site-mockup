@@ -21,6 +21,8 @@ window.MIC_LESSON_APPLY = {
   series: 'snow-2026-27',
   title: '雪上レッスンのお申し込み',
   place: '白馬八方尾根スキー場',
+  // 締切の前に受付を終えた回の id（フォームには「受付終了」と出る）。Code.gs の CLOSED_IDS と同じにする
+  closedIds: ['20270110-watanabe', '20270117-tanaka'],
 
   // date      開催日。同じ日の回どうしで、1人が時間の重なる枠を両方選べないようにするのに使う
   // label     フォームに出す日付
