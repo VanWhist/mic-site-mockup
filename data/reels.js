@@ -24,5 +24,6 @@ window.MIC_REELS = [
   { no:15, title:'横から見ると、重心はどう動く？', url:'https://www.instagram.com/reel/Df4ImZjK4E1/', thumb:'assets/reels/30byou-15.webp' },
   { no:16, title:'モーグルの点数は、どう決まる？', url:'https://www.instagram.com/reel/Df9MnopqfQI/', thumb:'assets/reels/30byou-16.webp' },
   { no:17, title:'ターン60点、ジャッジはどこを見る？', url:'https://www.instagram.com/reel/DgKEl1RyR0A/', thumb:'assets/reels/30byou-17.webp' },
-  { no:18, title:'エア20点、ジャッジはどこを見る？', url:'https://www.instagram.com/reel/DgcA8S8ICUM/', thumb:'assets/reels/30byou-18.webp' }
+  { no:18, title:'エア20点、ジャッジはどこを見る？', url:'https://www.instagram.com/reel/DgcA8S8ICUM/', thumb:'assets/reels/30byou-18.webp' },
+  { no:19, title:'目線は、何コブ先を見る？', url:'https://www.instagram.com/reel/DguJMway7RS/', thumb:'assets/reels/30byou-19.webp' }
 ];
