@@ -41,7 +41,7 @@ HEADERS.forEach(function (h, i) { COL[h] = i + 1; });
 //   12月の2回は、すでにシートに入っている行と同じ名前のまま（コーチ名なし）にしておく。
 //   1月からは、同じ日に2人のコーチの回があっても分かるよう、コーチ名を入れる。
 // cap は知らせるメールに出す定員の目安（自動では締めない）。半日ありの回は午前・午後それぞれの人数、
-//   1日のみの回はその回の人数。
+//   1日のみの回はその回の人数。0 は定員なし（メールには「定員なし」と書く）。
 // fees / slotText があれば、その回だけ料金と「参加する回」に書く枠の名前を変える（体験会）。
 //   slotText には、回ごとの申込数を数えるために「午前」「午後」「1日」の文字を必ず入れる
 var TRIAL_FEES = { am: 3300, pm: 3300, day: 5500 };
@@ -56,11 +56,16 @@ var LESSONS = {
   '20270111-watanabe': { date: '2027-01-11', label: '1/11（月・祝）渡辺コーチ', slots: ['day'], cap: 6, deadline: '2027-01-04' },
   '20270116-tanaka': { date: '2027-01-16', label: '1/16（土）田中コーチ', slots: ['am', 'pm', 'day'], cap: 5, deadline: '2027-01-13' },
   '20270117-tanaka': { date: '2027-01-17', label: '1/17（日）田中コーチ', slots: ['am', 'pm', 'day'], cap: 5, deadline: '2027-01-14' },
-  // 冬休み モーグル体験会（2026-11-26 城さん決定）。コーチなし・時間は申込後に知らせる・料金は fees と BUNDLES。
+  // 冬休み モーグル体験会（2026-11-26 城さん決定）。選手育成コースの練習に参加（回ごとのコーチ名は無し）・時間は申込後に知らせる・料金は fees と BUNDLES。
   // trial の回を選ぶ申込は、checks.trial（小中高生・公認登録なし・ヘルメット）がないと受け付けない
   '20261228-trial': { date: '2026-12-28', label: '12/28（月）体験会', slots: ['am', 'pm', 'day'], cap: 5, deadline: '2026-12-25', group: 'trial', trial: true, fees: TRIAL_FEES, slotText: TRIAL_SLOT_TEXT },
   '20261229-trial': { date: '2026-12-29', label: '12/29（火）体験会', slots: ['am', 'pm', 'day'], cap: 5, deadline: '2026-12-26', group: 'trial', trial: true, fees: TRIAL_FEES, slotText: TRIAL_SLOT_TEXT },
-  '20261230-trial': { date: '2026-12-30', label: '12/30（水）体験会', slots: ['am', 'pm', 'day'], cap: 5, deadline: '2026-12-27', group: 'trial', trial: true, fees: TRIAL_FEES, slotText: TRIAL_SLOT_TEXT }
+  '20261230-trial': { date: '2026-12-30', label: '12/30（水）体験会', slots: ['am', 'pm', 'day'], cap: 5, deadline: '2026-12-27', group: 'trial', trial: true, fees: TRIAL_FEES, slotText: TRIAL_SLOT_TEXT },
+  // MIC強化練習会（2026-12-06 城さん決定）。選手育成コースの練習に参加（回ごとのコーチ名は無し）・時間と料金は一般レッスンと同じ・定員なし（cap: 0）。
+  // kyoka の回を選ぶ申込は、checks.kyoka（大会を目指している・所属クラブの担当コーチの了承・ヘルメット）がないと受け付けない
+  '20270103-kyoka': { date: '2027-01-03', label: '1/3（日）強化練習会', slots: ['am', 'pm', 'day'], cap: 0, deadline: '2026-12-30', group: 'kyoka', kyoka: true },
+  '20270104-kyoka': { date: '2027-01-04', label: '1/4（月）強化練習会', slots: ['am', 'pm', 'day'], cap: 0, deadline: '2026-12-30', group: 'kyoka', kyoka: true },
+  '20270105-kyoka': { date: '2027-01-05', label: '1/5（火）強化練習会', slots: ['am', 'pm', 'day'], cap: 0, deadline: '2026-12-30', group: 'kyoka', kyoka: true }
 };
 var SLOTS = { am: '午前 10:00–12:00', pm: '午後 13:00–15:00', day: '1日（午前・午後）' };
 var FEES = { am: 5500, pm: 5500, day: 11000 };
@@ -123,7 +128,7 @@ function apply_(b, opt) {
   var tel = app.tel.replace(/[^\d]/g, '');
   if (!app.name || !/^\d{10,11}$/.test(tel) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(app.email)) return { ok: false, reason: 'invalid' };
   var c = b.checks || {}, g = b.consents || {};
-  if (!c.level || !c.lift || !g.rules || !g.privacy || !g.guardian) return { ok: false, reason: 'invalid' };
+  if (!c.lift || !g.rules || !g.privacy || !g.guardian) return { ok: false, reason: 'invalid' };
 
   var ps = Array.isArray(b.participants) ? b.participants.slice(0, 4) : [];
   if (!ps.length) return { ok: false, reason: 'invalid' };
@@ -149,8 +154,12 @@ function apply_(b, opt) {
     };
     if (!q.name || !q.kana || !q.age || !Object.keys(slots).length || !q.slope || !q.mogul) return { ok: false, reason: 'invalid' };
     if (hasOverlap_(slots)) return { ok: false, reason: 'invalid' };
+    // 強化練習会のほかの回を選んだときは、中級斜面以上を滑れることの確認が要る（強化練習会だけなら要らない。2026-12-07 城さん決定）
+    if (needsLevel_(slots) && !c.level) return { ok: false, reason: 'invalid' };
     // 体験会の回を選んだときは、体験会の条件（小中高生・公認登録なし・ヘルメット）の確認が要る
     if (hasTrial_(slots) && !c.trial) return { ok: false, reason: 'invalid' };
+    // 強化練習会の回を選んだときは、強化練習会の条件（大会を目指している・担当コーチの了承・ヘルメット）の確認が要る
+    if (hasKyoka_(slots) && !c.kyoka) return { ok: false, reason: 'invalid' };
     people.push(q);
   }
 
@@ -227,6 +236,14 @@ function hasTrial_(slots) {
   return Object.keys(slots).some(function (id) { return !!LESSONS[id].trial; });
 }
 
+function hasKyoka_(slots) {
+  return Object.keys(slots).some(function (id) { return !!LESSONS[id].kyoka; });
+}
+
+function needsLevel_(slots) {
+  return Object.keys(slots).some(function (id) { return !LESSONS[id].kyoka; });
+}
+
 function slotsText_(slots) {
   return Object.keys(slots).sort().map(function (id) {
     var L = LESSONS[id];
@@ -295,10 +312,15 @@ function feeTotal_(people) {
   return sum;
 }
 
-// 申込の呼び名。体験会の回だけの申込は「冬休み モーグル体験会」、それ以外は「雪上レッスン」
+// 申込の呼び名。体験会の回だけの申込は「冬休み モーグル体験会」、強化練習会の回だけの申込は「強化練習会」、
+// それ以外（まざっているときも）は「雪上レッスン」
 function kindName_(people) {
-  var all = people.every(function (q) { return Object.keys(q.slots).every(function (id) { return !!LESSONS[id].trial; }); });
-  return all ? '冬休み モーグル体験会' : '雪上レッスン';
+  function allOf(key) {
+    return people.every(function (q) { return Object.keys(q.slots).every(function (id) { return !!LESSONS[id][key]; }); });
+  }
+  if (allOf('trial')) return '冬休み モーグル体験会';
+  if (allOf('kyoka')) return '強化練習会';   // メールでは「MIC の強化練習会」「【MIC】強化練習会の…」になる
+  return '雪上レッスン';
 }
 
 function mailApplicant_(appId, app, people) {
@@ -316,6 +338,10 @@ function mailApplicant_(appId, app, people) {
   if (people.some(function (q) { return hasTrial_(q.slots); })) {
     lines.push('冬休み モーグル体験会の集合場所と時間は、あらためてご連絡します。当日はヘルメットをお持ちください。',
       '参加費は、当日、集合場所で現金でお支払いください。', '');
+  }
+  if (people.some(function (q) { return hasKyoka_(q.slots); })) {
+    lines.push('MIC強化練習会の集合場所と時刻は、あらためてご連絡します。当日はヘルメットをお持ちください。',
+      '参加費は、当日、集合場所で現金でお支払いください。公式LINEの1,000円割引クーポンをお持ちの方は、当日、クーポンの画面をお見せください（1回のお申し込みにつき1回。上の合計は割引前の金額です）。', '');
   }
   lines.push('【キャンセルするとき】',
     '前日までに公式LINEへ、受付番号とキャンセルする日をお送りください。キャンセル料はかかりません。', '');
@@ -352,7 +378,8 @@ function mailNotify_(appId, app, people, counts) {
   });
   keys.forEach(function (k) {
     var c = counts[k];
-    lines.push('　' + k + '：' + c.n + '名／' + c.cap + '名' + (c.n >= c.cap ? '  ★' + c.cap + '名に達しました' : ''));
+    // cap が 0 の回は定員なし（強化練習会）。「★達しました」は出さない
+    lines.push('　' + k + '：' + c.n + '名' + (c.cap ? '／' + c.cap + '名' + (c.n >= c.cap ? '  ★' + c.cap + '名に達しました' : '') : '（定員なし）'));
   });
   lines.push('', '申込シート：https://docs.google.com/spreadsheets/d/' + prop_('SHEET_ID') + '/edit');
   MailApp.sendEmail(to, '【MIC申込】' + kind + ' ' + app.name + ' 様（' + appId + '）', lines.join('\n'));
