@@ -26,5 +26,6 @@ window.MIC_REELS = [
   { no:17, title:'ターン60点、ジャッジはどこを見る？', url:'https://www.instagram.com/reel/DgKEl1RyR0A/', thumb:'assets/reels/30byou-17.webp' },
   { no:18, title:'エア20点、ジャッジはどこを見る？', url:'https://www.instagram.com/reel/DgcA8S8ICUM/', thumb:'assets/reels/30byou-18.webp' },
   { no:19, title:'目線は、何コブ先を見る？', url:'https://www.instagram.com/reel/DguJMway7RS/', thumb:'assets/reels/30byou-19.webp' },
-  { no:20, title:'ストックは、手首で前に出す？', url:'https://www.instagram.com/reel/Dg7LubnSVlK/', thumb:'assets/reels/30byou-20.webp' }
+  { no:20, title:'ストックは、手首で前に出す？', url:'https://www.instagram.com/reel/Dg7LubnSVlK/', thumb:'assets/reels/30byou-20.webp' },
+  { no:21, title:'足元・股関節・胸の通り道を線で見ると？', url:'https://www.instagram.com/reel/DhAKwVqSLYE/', thumb:'assets/reels/30byou-21.webp' }
 ];
