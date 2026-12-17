@@ -180,7 +180,7 @@
     <div class="summary">
       <dl>
         <dt>会場</dt><dd id="sumPlace">白馬八方尾根スキー場</dd>
-        <dt>コーチ</dt><dd id="sumCoach">新保 龍登</dd>
+        <dt id="sumCoachKey">コーチ</dt><dd id="sumCoach">新保 龍登</dd>
         <dt>時間</dt><dd><span id="sumTime">午前 10:00–12:00／午後 13:00–15:00</span><small id="sumTimeNote">半日は午前か午後のどちらか、1日は両方です。</small></dd>
         <dt>料金</dt><dd><span id="sumFee">半日（2時間）5,500円／1日（4時間）11,000円（税込）</span><small id="sumFeeNote">別にリフト券が必要です。交通・宿・昼食は各自でご用意ください。</small></dd>
         <dt>定員</dt><dd id="sumCap">回ごとに、下の「参加する回」に書いています。</dd>
@@ -873,13 +873,18 @@
       a.textContent = gi ? gi.back.label : DEF_HEAD.label;
     });
   }
+  // 概要の「コーチ」の行。書くことが無いとき（体験会だけのとき）は行ごと隠す
+  function setSumCoach(text){
+    $('sumCoach').textContent = text;
+    $('sumCoach').hidden = $('sumCoachKey').hidden = !text;
+  }
   function renderSummary(){
     var base = openLessons.length ? openLessons : C.lessons;
     var src = showAllCoaches ? base : base.filter(function(l){ return groupOf(l) === focusCoach; });
     // 体験会だけを出しているとき：概要は group の書き方をそのまま使う
     var gi = (!showAllCoaches && focusInfo) ? focusInfo : null;
     if (gi) {
-      $('sumCoach').textContent = gi.coach;
+      setSumCoach('');
       $('sumTime').textContent = gi.time;
       $('sumTimeNote').textContent = '';
       $('sumTimeNote').hidden = true;
@@ -895,15 +900,13 @@
       if (l.slots.indexOf('am') >= 0 || l.slots.indexOf('pm') >= 0) half = true;
     });
     if (!gi) {
-      var extra = [];
-      others.forEach(function(l){ var h = groupInfo(groupOf(l)).heading; if (extra.indexOf(h) < 0) extra.push(h); });
-      $('sumCoach').textContent = coaches.concat(extra.map(function(h){ return h.replace(/（.*）$/, '') + '（コーチなし）'; })).join('／');
+      setSumCoach(coaches.join('／'));
       $('sumTime').textContent = SUM_TIME;
       $('sumTimeNote').hidden = false;
       $('sumFee').textContent = (half ? '半日（2時間）' + yen(feeOf('am')) + '／' : '') + '1日（4時間）' + yen(feeOf('day')) + '（税込）'
-        + (extra.length ? '。体験会は別の料金です（下の回に書いています）' : '');
+        + (others.length ? '。体験会は別の料金です（下の回に書いています）' : '');
       $('sumTimeNote').textContent = (half ? SUM_TIME_NOTE : '午前と午後の両方を通して受けます。')
-        + (extra.length ? '体験会の時間は、お申し込みのあとにご案内します。' : '');
+        + (others.length ? '体験会の時間は、お申し込みのあとにご案内します。' : '');
       $('sumFeeNote').textContent = (half && gen.some(function(l){ return l.slots.indexOf('am') < 0; }))
         ? '半日は、半日を受け付けている回だけです。別にリフト券が必要です。交通・宿・昼食は各自でご用意ください。'
         : SUM_FEE_NOTE;
