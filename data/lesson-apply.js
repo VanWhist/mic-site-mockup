@@ -30,6 +30,7 @@ window.MIC_LESSON_APPLY = {
   // slots     選べる枠（下の slotDefs の value）。半日ありは ['am','pm','day']、1日のみは ['day']
   // capacity  定員。capacityLabel はフォームに出す書き方（自動では締めない。2026-11 の決定）
   // capacityNote  定員の補足（任意）。コーチで絞った概要の「定員」に、かっこ書きで出す
+  // levelNote その回だけの対象（任意）。フォームの日付の下に出す
   // ── コーチのいない回（2026-12 冬休みの体験会〜）だけで使う項目 ──
   // group     回のまとまり。フォームの見出しと、カードから来たときの絞り込みに使う（無いときは coach）
   // fees      その回だけの料金（無いときは slotDefs の fee）
@@ -39,6 +40,7 @@ window.MIC_LESSON_APPLY = {
     { id: '20261226', date: '2026-12-26', label: '12/26（土）', coach: '新保 龍登', slots: ['am', 'pm', 'day'],
       capacityLabel: '午前・午後それぞれ5名程度', deadline: '2026-12-23', deadlineLabel: '12月23日（水）' },
     { id: '20261227', date: '2026-12-27', label: '12/27（日）', coach: '新保 龍登', slots: ['am', 'pm', 'day'],
+      levelNote: '中上級者向け（コブを滑れる方）',
       capacityLabel: '午前・午後それぞれ5名程度', deadline: '2026-12-24', deadlineLabel: '12月24日（木）' },
     // 冬休み モーグル体験会（2026-11-26 城さん決定）。小中高生・公認登録者は不可・選手育成コースの練習に混ざる。フォームの概要に「コーチ」の行は出さない（2026-12-07 城さん決定）。
     // 時間は申し込みのあとに知らせる。各枠5名・1名でも開催。締切は各日の3日前。料金は fees と下の bundles
