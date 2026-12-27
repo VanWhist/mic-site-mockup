@@ -574,67 +574,15 @@
   <!-- ===== 開催予定のレッスン（コーチごとのカード）=====
        回が決まったら、そのコーチの <details class="lesson-group"> の中の <ul class="lg-days"> に、日付の行
        <li class="lg-day" id="lesson-<回のid>"> を1行足す。新しいコーチ（開催の組）なら lesson-group を1枚足す。終わった回は消す。
+       data-until は申込締切の日（data/lesson-apply.js の deadline とそろえる）。過ぎたら下のスクリプトが「受付終了」に変える。
        回の id は申込フォームの data/lesson-apply.js にそろえる（12月の2回は開催日8桁、2027年1月からは YYYYMMDD-コーチ）。
        同じ日に2人のコーチが開くときは、それぞれのコーチのカードに1行ずつ入る。
        ★ 1/16・17 の回：田中花コーチ（2026-11-21 城さん決定。半日も受付・1枠5名程度・締切は3日前）。対象とひと言は 2026-11-22 花さん確認済み。
        ★ 1/7〜1/11 の回：渡辺コーチ確認済み（2026-11-15）。1日のみ・各日6名・2名以上で開催。リフト券の金額は12月と同じハイシーズン料金（八方尾根公式 2026-2027、ハイシーズンは 12/19〜3/22）。
-       ★ 12/26・27 の回：時間は新保コーチ確認済み（2026-11-12）。リフト券の金額は八方尾根公式 2026-2027（ハイシーズン）。
-         使うリフトはアルペンクワッド・黒菱クワッド（デビューチケットでは行けないので案内しない）。 -->
+       ★ 使うリフトはアルペンクワッド・黒菱クワッド（デビューチケットでは行けないので案内しない）。 -->
   <section class="lessons" id="lessons">
     <h2 class="lessons-h">開催予定のレッスン</h2>
     <p class="lessons-lead">コーチごとのカードを押すと、日付を選んで申し込めます。料金のほかに、スキー場のリフト券が必要です。</p>
-    <details class="lesson-group" id="lesson-group-shimbo">
-      <summary class="lg-summary" aria-label="新保 龍登コーチの回　12/26（土）・27（日）　「シーズン初めにコブの基本を一緒に身につけましょう！」　受付終了">
-        <div class="lessons-photo">
-          <img src="assets/lessons/snow-202612-shimbo.webp" width="960" height="600" alt="白馬の雪山を背に、スキーを両手に持つコーチ" loading="lazy" decoding="async">
-          <div class="lessons-photo-cap"><b>モーグルを、雪の上ではじめる。</b><small>12月の雪上レッスン｜白馬八方尾根スキー場</small></div>
-        </div>
-        <div class="lg-info">
-          <div class="lg-coach"><img src="assets/coaches/shimbo-ryuto.jpg" alt="" loading="lazy" decoding="async"><div><div class="lg-coach-name">コーチ：新保 龍登</div><div class="lg-dates">12/26（土）・27（日）</div></div></div>
-          <p class="lg-quote">「シーズン初めにコブの基本を一緒に身につけましょう！」</p>
-          <ul class="lg-meta">
-            <li>時間：<b>午前 10:00–12:00／午後 13:00–15:00</b></li>
-            <li>料金：<b>半日（2時間）¥5,500・1日（4時間）¥11,000</b>（税込・リフト券は別途）</li>
-            <li>12/27（日）は<b>中上級者向け（コブを滑れる方）</b></li>
-          </ul>
-          <div class="lg-toggle"><span class="lg-t-open">受付終了（内容を見る）</span><span class="lg-t-close">閉じる</span></div>
-        </div>
-      </summary>
-      <div class="lg-body">
-        <div class="lg-profile">
-          <div class="lg-profile-k">COACH｜新保 龍登</div>
-          <ul class="la-facts"><li>MIC出身</li><li>全日本選手権 6位（2019）</li><li>SAJ強化指定選手（2020〜2022）</li><li>FREERIDE WORLD TOUR JAPAN 7位（2025）</li></ul>
-          <p>大阪府出身。小学2年生でモーグルを始め、小学4年生でMICの前身「Jr.プロジェクト」に入りました。2024年の全日本選手権を最後にモーグル競技を引退しています。</p>
-          <p>いまは白馬エリアを拠点に、フリーライドのプロライダーとして滑りながら、若手モーグル選手の育成を続けています。会場の白馬八方尾根は、その白馬エリアのスキー場です。</p>
-        </div>
-        <div class="lc-fee-note">
-          半日は午前か午後のどちらか、1日は両方に参加します。<br>
-          <b>別途 リフト券が必要です。</b>めやす：1日券 大人 9,800円・こども（6〜17歳）4,900円／午前券・午後券 大人 8,100円・こども 4,050円（<a href="https://www.happo-one.jp/ticket/" target="_blank" rel="noopener">八方尾根 公式の料金</a>）。<br>
-          交通・宿・昼食は各自でご用意ください。
-        </div>
-        <div class="lc-target">
-          <div class="lc-target-h">対象</div>
-          <ul>
-            <li>小学生以上</li>
-            <li>12/26（土）：中級斜面以上を滑れる方</li>
-            <li>12/27（日）：中上級者向け（コブを滑れる方）</li>
-            <li>モーグルは初めてでも大丈夫です</li>
-            <li>ふだんのスキー用具で参加できます</li>
-          </ul>
-        </div>
-        <div class="lg-days-h">開催日</div>
-        <ul class="lg-days">
-          <li class="lg-day" id="lesson-20261226"><div class="lg-day-date"><b>12/26</b><span>土曜日</span></div><div class="lg-day-info">午前・午後・1日</div><span class="lg-day-closed">受付終了</span></li>
-          <li class="lg-day" id="lesson-20261227"><div class="lg-day-date"><b>12/27</b><span>日曜日</span></div><div class="lg-day-info"><b class="lg-day-level">中上級者向け<br>（コブを滑れる方）</b>午前・午後・1日</div><span class="lg-day-closed">受付終了</span></li>
-        </ul>
-        <dl class="lc-rows">
-          <div class="lc-row"><dt>集合</dt><dd>白馬八方尾根スキー場<small>集合場所と時刻は、お申し込みのあとにご連絡します。</small></dd></div>
-          <div class="lc-row"><dt>定員</dt><dd>1枠5名程度<small>午前・午後がそれぞれ1枠です。</small></dd></div>
-          <div class="lc-row"><dt>お支払い</dt><dd>当日、現金で<small>キャンセル料はかかりません。<a href="#lesson-policy">中止のときのこと</a></small></dd></div>
-        </dl>
-        <a class="cta-btn ghost" href="https://lin.ee/Q6XCwYg" target="_blank" rel="noopener" data-cta-pos="lesson-group-shimbo-line">LINEで相談する</a>
-      </div>
-    </details>
     <details class="lesson-group" id="lesson-group-watanabe">
       <summary class="lg-summary" aria-label="渡辺 大晴コーチの回　1/9（土）　「モーグルの理屈を知って上達しましょう！」　日付を選んで申し込む">
         <div class="lessons-photo">
@@ -678,7 +626,7 @@
         <ul class="lg-days">
           <li class="lg-day" id="lesson-20270107-watanabe"><div class="lg-day-date"><b>1/7</b><span>木曜日</span></div><div class="lg-day-info">1日のみ</div><span class="lg-day-closed">受付終了</span></li>
           <li class="lg-day" id="lesson-20270108-watanabe"><div class="lg-day-date"><b>1/8</b><span>金曜日</span></div><div class="lg-day-info">1日のみ</div><span class="lg-day-closed">受付終了</span></li>
-          <li class="lg-day" id="lesson-20270109-watanabe"><div class="lg-day-date"><b>1/9</b><span>土曜日</span></div><div class="lg-day-info">1日のみ<br><span>締切 1月4日（月）</span></div><a class="lg-day-btn" href="lesson-apply.html?lesson=20270109-watanabe" data-cta-pos="lesson-20270109-watanabe">申し込む</a></li>
+          <li class="lg-day" id="lesson-20270109-watanabe" data-until="2027-01-04"><div class="lg-day-date"><b>1/9</b><span>土曜日</span></div><div class="lg-day-info">1日のみ<br><span>締切 1月4日（月）</span></div><a class="lg-day-btn" href="lesson-apply.html?lesson=20270109-watanabe" data-cta-pos="lesson-20270109-watanabe">申し込む</a></li>
           <li class="lg-day" id="lesson-20270110-watanabe"><div class="lg-day-date"><b>1/10</b><span>日曜日</span></div><div class="lg-day-info">1日のみ</div><span class="lg-day-closed">受付終了</span></li>
           <li class="lg-day" id="lesson-20270111-watanabe"><div class="lg-day-date"><b>1/11</b><span>月曜・祝日</span></div><div class="lg-day-info">1日のみ</div><span class="lg-day-closed">受付終了</span></li>
         </ul>
@@ -734,7 +682,7 @@
         </div>
         <div class="lg-days-h">日付を選んで申し込む</div>
         <ul class="lg-days">
-          <li class="lg-day" id="lesson-20270116-tanaka"><div class="lg-day-date"><b>1/16</b><span>土曜日</span></div><div class="lg-day-info">午前・午後・1日<br><span>締切 1月13日（水）</span></div><a class="lg-day-btn" href="lesson-apply.html?lesson=20270116-tanaka" data-cta-pos="lesson-20270116-tanaka">申し込む</a></li>
+          <li class="lg-day" id="lesson-20270116-tanaka" data-until="2027-01-13"><div class="lg-day-date"><b>1/16</b><span>土曜日</span></div><div class="lg-day-info">午前・午後・1日<br><span>締切 1月13日（水）</span></div><a class="lg-day-btn" href="lesson-apply.html?lesson=20270116-tanaka" data-cta-pos="lesson-20270116-tanaka">申し込む</a></li>
           <li class="lg-day" id="lesson-20270117-tanaka"><div class="lg-day-date"><b>1/17</b><span>日曜日</span></div><div class="lg-day-info">午前・午後・1日</div><span class="lg-day-closed">受付終了</span></li>
         </ul>
         <dl class="lc-rows">
@@ -772,6 +720,34 @@
       <p>キャンセル料はかかりません。前日までに<a href="https://lin.ee/Q6XCwYg" target="_blank" rel="noopener">公式LINE</a>へ、受付番号とキャンセルする日をお送りください。</p>
     </div>
   </section>
+  <script>
+  // 申込締切（data-until の日の 23:59 JST）を過ぎた回を「受付終了」に変える。
+  // そのコーチの回が全部終わったら、カードの「日付を選んで申し込む」も「受付終了」にする
+  (function(){
+    var groups = document.querySelectorAll('#lessons .lesson-group');
+    Array.prototype.forEach.call(groups, function(g){
+      Array.prototype.forEach.call(g.querySelectorAll('.lg-day[data-until]'), function(day){
+        if (Date.now() <= new Date(day.getAttribute('data-until') + 'T23:59:59+09:00').getTime()) return;
+        var btn = day.querySelector('.lg-day-btn');
+        if (!btn) return;
+        var closed = document.createElement('span');
+        closed.className = 'lg-day-closed';
+        closed.textContent = '受付終了';
+        btn.parentNode.replaceChild(closed, btn);
+        var note = day.querySelector('.lg-day-info > span');
+        if (note) {
+          if (note.previousElementSibling && note.previousElementSibling.tagName === 'BR') note.previousElementSibling.remove();
+          note.remove();
+        }
+      });
+      if (g.querySelector('.lg-day-btn')) return;
+      var open = g.querySelector('.lg-t-open'), head = g.querySelector('.lg-days-h'), sum = g.querySelector('.lg-summary');
+      if (open) open.textContent = '受付終了（内容を見る）';
+      if (head) head.textContent = '開催日';
+      if (sum) sum.setAttribute('aria-label', (sum.getAttribute('aria-label') || '').replace('日付を選んで申し込む', '受付終了'));
+    });
+  })();
+  </script>
 
   <div class="philosophy">
     <div class="philosophy-quote">選手育成コースを指導するのと<span class="accent">同じコーチ陣</span>から、<br>一般レッスンでも直接指導が受けられます。</div>
