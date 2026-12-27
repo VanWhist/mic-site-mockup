@@ -494,18 +494,23 @@
     { match: 'MIC一般レッスン', date: '2026-12-27', url: 'program-general.html#lesson-20261227', closed: true },
     { match: 'MIC一般レッスン', date: '2027-01-07', url: 'program-general.html#lesson-20270107-watanabe', closed: true },
     { match: 'MIC一般レッスン', date: '2027-01-08', url: 'program-general.html#lesson-20270108-watanabe', closed: true },
-    { match: 'MIC一般レッスン', date: '2027-01-09', url: 'program-general.html#lesson-20270109-watanabe' },
+    { match: 'MIC一般レッスン', date: '2027-01-09', url: 'program-general.html#lesson-20270109-watanabe', until: '2027-01-04' },
     { match: 'MIC一般レッスン', date: '2027-01-10', url: 'program-general.html#lesson-20270110-watanabe', closed: true },
     { match: 'MIC一般レッスン', date: '2027-01-11', url: 'program-general.html#lesson-20270111-watanabe', closed: true },
-    { match: 'MIC一般レッスン', date: '2027-01-16', url: 'program-general.html#lesson-20270116-tanaka' },
+    { match: 'MIC一般レッスン', date: '2027-01-16', url: 'program-general.html#lesson-20270116-tanaka', until: '2027-01-13' },
     { match: 'MIC一般レッスン', date: '2027-01-17', url: 'program-general.html#lesson-20270117-tanaka', closed: true },
     // 冬休み モーグル体験会（2026-11-26 決定）。予定のタイトルに「体験会」を入れる。時間が決まったらカレンダーに登録する
-    { match: '体験会', date: '2026-12-28', url: 'program-athlete.html#trial' },
-    { match: '体験会', date: '2026-12-29', url: 'program-athlete.html#trial' },
-    { match: '体験会', date: '2026-12-30', url: 'program-athlete.html#trial' }
+    { match: '体験会', date: '2026-12-28', url: 'program-athlete.html#trial', until: '2026-12-25' },
+    { match: '体験会', date: '2026-12-29', url: 'program-athlete.html#trial', until: '2026-12-26' },
+    { match: '体験会', date: '2026-12-30', url: 'program-athlete.html#trial', until: '2026-12-27' }
     // ★ 同じ日に2人のコーチの回を開くときは、日付だけでは行き先を分けられない。match にコーチ名など、予定のタイトルで見分けられる文を入れる
   ];
   // closed: true の行は受付を終えた回。リンクを出さず、定員の欄を「受付終了」にして、締切を消す（closeLessons）
+  // until（'YYYY-MM-DD'）は申込締切の日。その日の 23:59（日本時間）を過ぎたら、closed と同じ扱いにする。
+  // data/lesson-apply.js の deadline とそろえる
+  function rowClosed(p){
+    return !!(p.closed || (p.until && Date.now() > new Date(p.until + 'T23:59:59+09:00').getTime()));
+  }
   function applyRowFor(ev){
     var title = (ev && ev.title) || '';
     var date = (ev && ev.date) || '';
@@ -519,12 +524,12 @@
   }
   function applyPageFor(ev){
     var p = applyRowFor(ev);
-    return p && !p.closed ? p.url : null;
+    return p && !rowClosed(p) ? p.url : null;
   }
   function closeLessons(data){
     (data.events || []).forEach(function(ev){
       var p = applyRowFor(ev);
-      if (p && p.closed){ ev.capacityLabel = '受付終了'; ev.deadlineLabel = ''; }
+      if (p && rowClosed(p)){ ev.capacityLabel = '受付終了'; ev.deadlineLabel = ''; }
     });
   }
 
