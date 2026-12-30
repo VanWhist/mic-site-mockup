@@ -275,7 +275,7 @@
   .gm-step{display:grid;grid-template-columns:minmax(0,1fr) 44%;gap:8px 20px;align-items:start;}
   .gm-step + .gm-step{margin-top:40px;}
   .gm-step h3{margin-bottom:4px;}
-  .gm-pair{grid-template-columns:minmax(0,1fr);gap:16px;}
+  .gm-pair,.gm-score{grid-template-columns:minmax(0,1fr);gap:16px;}
   .gm-shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
   .gm figcaption{color:var(--muted);font-size:14px;margin-top:8px;}
   .gm-hint{margin-top:32px;}
@@ -295,7 +295,7 @@
     .gm-step + .gm-step{margin-top:56px;}
     .gm-pair{grid-template-columns:minmax(0,380px) minmax(0,500px);}
     .gm-shots{grid-template-columns:repeat(2,minmax(0,240px));gap:20px;}
-    .gm-score{grid-template-columns:minmax(0,380px) 320px;}
+    .gm-score{grid-template-columns:minmax(0,380px) 320px;gap:48px;}
     .gm-text{max-width:640px;}
   }
 </style>
@@ -354,7 +354,7 @@
       <h1>MOGUL CHALLENGE</h1>
       <p>左右のタップでコブを滑り、2つのジャンプ台で技を出して、100点満点で採点されるモーグルのゲームです。MICで作っています。</p>
       <a class="gm-btn" href="https://vanwhist.github.io/mogul-challenge/" target="_blank" rel="noopener" data-cta-pos="game_hero">ゲームを始める</a>
-      <p class="muted">スマホやパソコンのブラウザで、無料で遊べます。アプリや登録は必要ありません。</p>
+      <p class="muted">スマホやパソコンのブラウザで、無料で遊べます。アプリや登録は必要ありません。ゲームは別のタブで開きます。</p>
     </div>
     <img src="/assets/game/hero.jpg" width="780" height="852" alt="ゲームの画面。赤いウェアの選手が、夜のコースでコブを滑っている。">
   </section>
@@ -364,7 +364,7 @@
     <div class="gm-step">
       <div>
         <h3>ターン</h3>
-        <p>点線にコブが重なったら、画面の左右を交互にタップします。早すぎても遅すぎても点が下がり、外しつづけると転びます。</p>
+        <p>点線にコブが重なったら、画面の左右を交互にタップします。最初は左からです。早すぎても遅すぎても点が下がり、外しつづけると転びます。</p>
       </div>
       <img src="/assets/game/play.jpg" width="600" height="897" loading="lazy" alt="滑っているときのゲームの画面。コブに合わせてタップし、PERFECT と出ている。">
     </div>
@@ -372,10 +372,11 @@
       <div>
         <h3>エア</h3>
         <p>ジャンプ台の手前にある緑の線で1回、着地で1回タップします。出す技は、滑る前に選んでおきます。</p>
+        <p>技によっては、飛んだ直後にもう1回タップするとボーナスがつきます。練習ではこの操作もします。</p>
       </div>
       <div class="gm-shots">
-        <figure><img src="/assets/game/air-set.jpg" width="600" height="897" loading="lazy" alt="ジャンプ台の手前で、選手が緑の線に重なっているゲームの画面。"><figcaption>1回目　緑の線</figcaption></figure>
-        <figure><img src="/assets/game/air-land.jpg" width="600" height="897" loading="lazy" alt="選手が着地したところのゲームの画面。PERFECT LANDING と出ている。"><figcaption>2回目　着地</figcaption></figure>
+        <figure><img src="/assets/game/air-set.jpg" width="600" height="897" loading="lazy" alt="ジャンプ台の手前で、選手が緑の線に重なっているゲームの画面。"><figcaption>緑の線でタップ</figcaption></figure>
+        <figure><img src="/assets/game/air-land.jpg" width="600" height="897" loading="lazy" alt="選手が着地したところのゲームの画面。PERFECT LANDING と出ている。"><figcaption>着地でタップ</figcaption></figure>
       </div>
     </div>
     <div class="gm-step">
@@ -385,7 +386,7 @@
       </div>
       <img src="/assets/game/replay.jpg" width="600" height="897" loading="lazy" alt="リプレイの画面。選手が空中でコザックをしているところを映している。">
     </div>
-    <p class="muted gm-hint">はじめての方は、先に「TUTORIAL」で練習するのがおすすめです。</p>
+    <p class="muted gm-hint">初めて開くと、練習から始まります。「SKIP」で飛ばせます。練習から続けて滑った分は、リプレイが流れず、記録も残りません。もう一度練習するときは「TUTORIAL」を選んでください。</p>
   </section>
 
   <section class="gm-sec" id="score">
@@ -394,7 +395,7 @@
         <h2>採点</h2>
         <p>ターン60点、エア20点、タイム20点の100点満点です。この割合は、実際のモーグルの採点と同じです。</p>
       </div>
-      <img src="/assets/game/result.jpg" width="600" height="621" loading="lazy" alt="結果の画面。合計90.69点と、ターン・エア・タイムの点、順位が出ている。">
+      <img src="/assets/game/result.jpg" width="600" height="621" loading="lazy" alt="結果の画面。合計92.19点と、ターン・エア・タイムの点、順位が出ている。">
     </div>
   </section>
 
@@ -419,7 +420,7 @@
     <h2>遊ぶ前に</h2>
     <ul>
       <li>スマホは縦向きで遊んでください。パソコンでは、左右の矢印キーも使えます。</li>
-      <li>音が出ます。「♪」のボタンで消せます。</li>
+      <li>音が出ます。大会を選ぶ画面と「FREE PLAY」の画面にある「♪」で消せます。最初の練習中は、このボタンは出ません。</li>
       <li>記録は、遊んだ端末のブラウザに残ります。ほかの端末には移せません。</li>
     </ul>
     <a class="gm-btn" href="https://vanwhist.github.io/mogul-challenge/" target="_blank" rel="noopener" data-cta-pos="game_end">ゲームを始める</a>
