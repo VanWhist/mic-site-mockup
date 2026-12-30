@@ -294,6 +294,8 @@
   .gm tbody th{color:var(--fg);font-weight:700;}
   .gm th:nth-child(n+2),.gm td{text-align:right;white-space:nowrap;}
   .gm th:last-child,.gm td:last-child{padding-right:0;}
+  .gm table{overflow-wrap:normal;}
+  @media (max-width:380px){.gm table{font-size:13px;}.gm th,.gm td{padding-right:8px;}}
   @media (min-width:760px){
     .gm{padding-top:64px;}
     .gm-top{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;}
