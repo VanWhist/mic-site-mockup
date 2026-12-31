@@ -11,6 +11,9 @@
 <meta property="og:description" content="左右のタップでコブを滑り、2つのジャンプ台で技を出して、100点満点で採点されるモーグルのゲームです。MICで作っています。ブラウザで、無料で遊べます。">
 <meta property="og:url" content="https://mogul-mic.com/game/">
 <link rel="canonical" href="https://mogul-mic.com/game/">
+<link rel="alternate" hreflang="ja" href="https://mogul-mic.com/game/">
+<link rel="alternate" hreflang="en" href="https://mogul-mic.com/en/game/">
+<link rel="alternate" hreflang="x-default" href="https://mogul-mic.com/game/">
 <meta property="og:image" content="https://mogul-mic.com/assets/brand/og-game.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -270,6 +273,10 @@
     background:#d43a1c;color:#fff;font-size:16px;font-weight:700;margin:8px 0 16px;transition:background-color .15s cubic-bezier(.22,1,.36,1);}
   .gm-btn:hover{background:#bd3217;}
   .gm a:focus-visible{outline:2px solid var(--fg);outline-offset:4px;}
+  .gm-lang{display:flex;gap:4px;margin:0 0 24px;font-size:13px;font-weight:700;}
+  .gm-lang > *{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:32px;border-radius:999px;color:var(--muted);}
+  .gm-lang [aria-current]{background:rgba(245,245,247,.14);color:var(--fg);}
+  .gm-lang a:hover{color:var(--fg);}
   .gm-top{display:grid;gap:32px;align-items:center;}
   .gm-sec{margin-top:64px;}
   .gm-step{display:grid;grid-template-columns:minmax(0,1fr) 44%;gap:8px 20px;align-items:start;}
@@ -349,6 +356,8 @@
 
 <main class="gm">
 
+  <div class="gm-lang"><span aria-current="true">JP</span><a href="/en/game/" hreflang="en" lang="en" aria-label="English">EN</a></div>
+
   <section class="gm-top">
     <div>
       <h1>MOGUL CHALLENGE</h1>
@@ -421,6 +430,7 @@
     <ul>
       <li>スマホは縦向きで遊んでください。パソコンでは、左右の矢印キーも使えます。</li>
       <li>音が出ます。大会を選ぶ画面と「FREE PLAY」の画面にある「♪」で消せます。最初の練習中は、このボタンは出ません。</li>
+      <li>日本語や英語など、9つの言語で遊べます。大会を選ぶ画面と「FREE PLAY」の画面の右上にある、地球のマークで切り替えます。</li>
       <li>記録は、遊んだ端末のブラウザに残ります。ほかの端末には移せません。</li>
     </ul>
     <a class="gm-btn" href="https://vanwhist.github.io/mogul-challenge/" target="_blank" rel="noopener" data-cta-pos="game_end">ゲームを始める</a>
